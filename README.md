@@ -205,10 +205,7 @@ BCA Student | Artificial Intelligence & Machine Learning
 
 ---
 
-##  Support
 
-If you find this project interesting, consider giving the repository a  on GitHub!
 
----
 
 *Developed as a project focused on smart traffic management and road safety.*
