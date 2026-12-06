@@ -1,211 +1,169 @@
-#  Smart Crash & Traffic Management System
+# Smart Crash & Traffic Management System
 
-An intelligent web-based project designed to support traffic monitoring, road accident reporting, and crash data analysis. The system aims to help users report road accidents and provide a centralized view of traffic-related information.
+A web-based project focused on road safety, traffic monitoring, accident reporting, and traffic-data visualisation.
 
-[ Live Demo](https://smart-traffic-senp.vercel.app/) · [ GitHub Repository](https://github.com/athulkkoshy/smart-traffic-system)
-
----
-
-##  Project Overview
-
-The **Smart Crash & Traffic Management System** is designed to improve road safety and traffic awareness through digital reporting and visualization.
-
-The project focuses on providing an interactive platform where users can explore traffic information, report road accidents, and view traffic-related insights.
-
-The main goal is to make traffic information easier to access and support better awareness of road incidents.
+[Live Demo](https://smart-traffic-senp.vercel.app/) · [GitHub Repository](https://github.com/athulkkoshy/smart-traffic-system)
 
 ---
 
-##  Key Features
+## Project Overview
 
--  **Traffic Monitoring:** Visual representation of traffic information.
--  **Interactive Map:** Map-based visualization of traffic locations.
--  **Accident Reporting:** Interface for submitting road accident details.
--  **Dashboard Analytics:** Visual presentation of traffic and accident statistics.
--  **Incident Tracking:** Designed to organize and monitor reported incidents.
--  **Responsive Interface:** Designed for a user-friendly experience across devices.
--  **Route Information:** Map and route-related functionality.
+The Smart Crash & Traffic Management System is intended to give users a central place to explore traffic conditions, view map-based information, and report road incidents. The repository includes a JavaScript traffic-management controller, a Vite project configuration, Progressive Web App files, supporting assets, and a standalone Google Maps test page.
 
-*Edit this list to match the features that are fully implemented in your final version.*
+> **Repository status:** The current GitHub snapshot is incomplete. The React entry file referenced by `index.html` (`src/main.jsx`) and the backend folder referenced by the launcher are not present. See [Known Setup Gaps](#known-setup-gaps) before attempting to run the full application.
 
 ---
 
-##  Technology Stack
+## Key Features
 
-### Frontend
-- HTML
-- CSS
-- JavaScript
-- React.js
-- Tailwind CSS
-- Vite
+The project is designed around these areas:
 
-### Maps & Visualization
-- Leaflet.js
-- OpenStreetMap
-- Chart.js
+- **Traffic Monitoring:** Display traffic information for road corridors.
+- **Interactive Maps:** Map-based visualisation of traffic and incident locations.
+- **Accident Reporting:** Interface for entering road-incident details.
+- **Dashboard Analytics:** Visual presentation of traffic and accident information.
+- **Incident Tracking:** Organisation of reported incidents.
+- **Responsive Interface:** User-friendly layout across screen sizes.
+- **Progressive Web App Support:** Web app manifest and service worker files.
 
-### Backend and Database
-- Python
-- Flask
-- MySQL
-
-*Note: The repository currently needs its missing frontend source and backend files added before the full-stack setup can be verified.*
+The exact availability of each feature depends on restoring the missing application source files.
 
 ---
 
-##  System Architecture
+## Technology Stack
 
-The intended application architecture is:
-
-```text
-          USER
-            |
-            v
-     FRONTEND APPLICATION
-       React / Vite
-            |
-            v
-        FLASK API
-            |
-            v
-          MYSQL
-            |
-            v
-    TRAFFIC & CRASH DATA
-            |
-            v
-     DASHBOARD / MAP
-```
+| Area | Technology | Repository evidence |
+|---|---|---|
+| Frontend framework | React 18 | Declared in `package.json` |
+| Development/build | Vite 5 | `vite.config.js`, `package.json` |
+| Styling | Tailwind CSS 3, PostCSS | Configuration files in the root |
+| Maps | Leaflet | Declared dependency and map code in `app.js` |
+| Charts | Chart.js | Declared dependency |
+| PWA | Web App Manifest, Service Worker | `public/manifest.json`, `public/sw.js` |
+| Backend/database | Not included in this snapshot | The launcher expects a backend, but its source files are absent |
 
 ---
 
-##  Screenshots
+## Repository Structure
 
-Add screenshots of your project here.
-
-### Home Page
-<!-- Add your home page screenshot here -->
-
-### Traffic Monitoring
-<!-- Add your traffic map screenshot here -->
-
-### Accident Reporting
-<!-- Add your accident reporting screenshot here -->
-
-### Analytics Dashboard
-<!-- Add your dashboard screenshot here -->
-
----
-
-##   Installation and Setup
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/athulkkoshy/smart-traffic-system.git
-```
-
-### 2. Open the Project Folder
-
-```bash
-cd smart-traffic-system
-```
-
-### 3. Install Dependencies
-
-```bash
-npm install
-```
-
-### 4. Start the Frontend
-
-```bash
-npm run dev
-```
-
-Open the local URL shown in your terminal.
-
-**Important:** The current repository snapshot is missing `src/main.jsx` and the `src/` folder referenced by `index.html`. Restore the frontend source files before expecting this setup to run successfully.
-
-### 5. Backend Setup
-
-<!-- Add Flask installation, environment variables, database setup, and backend startup instructions after adding the backend files. -->
-
----
-
-##  Project Structure
+Build configuration remains in the repository root because Vite and the package manager expect it there. Supporting files are grouped by purpose.
 
 ```text
 smart-traffic-system/
 │
-├── index.html
+├── public/
+│   ├── assets/
+│   │   ├── sidebar-bg.jpg
+│   │   └── sidebar-bg.png
+│   ├── manifest.json
+│   └── sw.js
+│
+├── scripts/
+│   ├── start_app.bat
+│   └── start_mysql.ps1
+│
+├── tests/
+│   └── google_maps_test.html
+│
 ├── app.js
+├── index.html
 ├── package.json
 ├── package-lock.json
 ├── vite.config.js
 ├── tailwind.config.js
 ├── postcss.config.js
-├── manifest.json
-├── sw.js
-│
-├── src/                 # Add frontend source files
-│   ├── main.jsx
-│   ├── App.jsx
-│   ├── index.css
-│   ├── components/
-│   └── services/
-│
-├── backend/             # Add Flask backend
-│   ├── app.py
-│   └── requirements.txt
-│
-├── database/            # Add database files
-│   └── schema.sql
-│
-├── icons/
-│
+├── .gitignore
 └── README.md
 ```
 
----
-
-##  How the System Works
-
-1. The user opens the Smart Traffic application.
-2. The user explores traffic information through the interactive interface.
-3. The user can submit accident details through the reporting interface.
-4. Reported incidents are intended to be processed by the backend.
-5. Administrators can review and manage accident reports.
-6. Traffic information and statistics are intended to be displayed through maps and dashboards.
+The two sidebar image files are retained under their original extensions; they currently contain identical file data.
 
 ---
 
-##  Future Enhancements
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/athulkkoshy/smart-traffic-system.git
+cd smart-traffic-system
+```
+
+### 2. Install frontend dependencies
+
+```bash
+npm ci
+```
+
+### 3. Start the Vite development server
+
+```bash
+npm run dev
+```
+
+Vite will display the local development URL in the terminal. The complete React application will only render after the missing frontend source is restored.
+
+### 4. Optional: Start MySQL on Windows
+
+Open PowerShell as Administrator from the repository root and run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\scripts\start_mysql.ps1
+```
+
+### 5. Windows launcher
+
+Run `scripts/start_app.bat`. It checks for the expected frontend and backend entry files and reports when they are missing rather than trying to launch unavailable components.
+
+---
+
+## Known Setup Gaps
+
+The following files or folders are referenced by the project configuration but are not present in the current repository snapshot:
+
+- `src/main.jsx` — referenced by `index.html` as the Vite/React entry point.
+- `backend/app.py` — expected by the Windows launcher.
+- `icons/icon-192.svg` and `icons/icon-512.svg` — referenced by the PWA manifest.
+
+The repository also does not currently include a backend requirements file or database schema. These components need to be restored or added before the complete full-stack application and PWA installation flow can be verified.
+
+---
+
+## How the System Is Intended to Work
+
+1. A user opens the traffic-management application.
+2. Traffic information is explored through the interface and map.
+3. A user submits road-incident details through the reporting flow.
+4. A backend processes and stores incident information.
+5. Administrators review incident reports.
+6. Traffic information and statistics are presented through maps and dashboards.
+
+This describes the intended workflow; it is not a claim that every step is currently runnable from the files in this repository.
+
+---
+
+## Future Enhancements
 
 - Real-time traffic data integration.
-- AI-based accident detection and prediction.
-- Improved traffic congestion analysis.
-- Emergency notification system.
-- Advanced accident hotspot identification.
+- AI-based accident-risk prediction.
+- Traffic congestion analysis.
+- Emergency notification support.
+- Accident hotspot identification.
+- More detailed analytics and reporting.
 - Improved mobile experience.
-- More detailed traffic analytics.
 
 ---
 
-##  Developer
+## Developer
 
-**Athul K Koshy**
-
+**Athul K Koshy**  
 BCA Student | Artificial Intelligence & Machine Learning
 
-- GitHub: [@athulkkoshy](https://github.com/athulkkoshy)
-- Portfolio: [Visit My Portfolio](https://athulkkoshy1.netlify.app/)
-- LinkedIn: [Connect with Me](https://www.linkedin.com/in/athul-k-koshy-340bb8325/)
+- **GitHub:** [@athulkkoshy](https://github.com/athulkkoshy)
+- **LinkedIn:** [Connect with me](https://www.linkedin.com/in/athul-k-koshy-340bb8325/)
+- **Portfolio:** [Visit my portfolio](https://athulkkoshy1.netlify.app/)
 
 ---
-
-
-
 
 *Developed as a project focused on smart traffic management and road safety.*
