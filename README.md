@@ -1,267 +1,214 @@
-# Smart Crash & Traffic Management System
+#  Smart Crash & Traffic Management System
 
-> Full-stack local prototype: crash reporting, admin verification, live map markers, and dashboard statistics backed by **Flask + MySQL**.
+An intelligent web-based project designed to support traffic monitoring, road accident reporting, and crash data analysis. The system aims to help users report road accidents and provide a centralized view of traffic-related information.
 
----
-
-## Architecture
-
-```
-Browser (localhost:3000)
-         │
-         │  fetch() — JSON
-         ▼
-Flask API (127.0.0.1:5000)
-         │
-         │  Parameterized SQL
-         ▼
-MySQL — database: smart_traffic
-         │
-         ├── crash_reports
-         │       │
-         │       ├── Pending  ──► Admin reviews
-         │       ├── Verified ──► Map + Statistics
-         │       └── Rejected ──► Hidden
-```
+[ Live Demo](https://smart-traffic-senp.vercel.app/) · [ GitHub Repository](https://github.com/athulkkoshy/smart-traffic-system)
 
 ---
 
-## Quick Start (step by step)
+##  Project Overview
 
-### STEP 1 — Start MySQL (requires Administrator)
+The **Smart Crash & Traffic Management System** is designed to improve road safety and traffic awareness through digital reporting and visualization.
 
-**Option A — Services panel:**
-1. Press `Win` → type `Services` → Run as Administrator
-2. Find **MYSQL80** → Right-click → **Start**
+The project focuses on providing an interactive platform where users can explore traffic information, report road accidents, and view traffic-related insights.
 
-**Option B — Admin Command Prompt:**
-```
-net start MYSQL80
+The main goal is to make traffic information easier to access and support better awareness of road incidents.
+
+---
+
+##  Key Features
+
+-  **Traffic Monitoring:** Visual representation of traffic information.
+-  **Interactive Map:** Map-based visualization of traffic locations.
+-  **Accident Reporting:** Interface for submitting road accident details.
+-  **Dashboard Analytics:** Visual presentation of traffic and accident statistics.
+-  **Incident Tracking:** Designed to organize and monitor reported incidents.
+-  **Responsive Interface:** Designed for a user-friendly experience across devices.
+-  **Route Information:** Map and route-related functionality.
+
+*Edit this list to match the features that are fully implemented in your final version.*
+
+---
+
+##  Technology Stack
+
+### Frontend
+- HTML
+- CSS
+- JavaScript
+- React.js
+- Tailwind CSS
+- Vite
+
+### Maps & Visualization
+- Leaflet.js
+- OpenStreetMap
+- Chart.js
+
+### Backend and Database
+- Python
+- Flask
+- MySQL
+
+*Note: The repository currently needs its missing frontend source and backend files added before the full-stack setup can be verified.*
+
+---
+
+##  System Architecture
+
+The intended application architecture is:
+
+```text
+          USER
+            |
+            v
+     FRONTEND APPLICATION
+       React / Vite
+            |
+            v
+        FLASK API
+            |
+            v
+          MYSQL
+            |
+            v
+    TRAFFIC & CRASH DATA
+            |
+            v
+     DASHBOARD / MAP
 ```
 
 ---
 
-### STEP 2 — Create the database
+##  Screenshots
 
-Open **MySQL Workbench** (or any MySQL client) and run:
+Add screenshots of your project here.
 
-```sql
-SOURCE C:/Users/abhin/.gemini/antigravity/scratch/smart-traffic-system/database/schema.sql;
-```
+### Home Page
+<!-- Add your home page screenshot here -->
 
-Or paste the contents of [`database/schema.sql`](database/schema.sql) directly.
+### Traffic Monitoring
+<!-- Add your traffic map screenshot here -->
 
-**Verify it worked:**
-```sql
-SHOW TABLES IN smart_traffic;
--- Should show: crash_reports
-```
+### Accident Reporting
+<!-- Add your accident reporting screenshot here -->
 
----
-
-### STEP 3 — Configure credentials
-
-Edit [`backend/.env`](backend/.env):
-
-```env
-DB_HOST=localhost
-DB_USER=root
-DB_PASSWORD=
-DB_NAME=smart_traffic
-```
-
-*(Leave DB_PASSWORD blank if your MySQL root has no password)*
+### Analytics Dashboard
+<!-- Add your dashboard screenshot here -->
 
 ---
 
-### STEP 4 — Start Flask backend
+##   Installation and Setup
 
-Open a terminal in the `backend/` folder:
+### 1. Clone the Repository
 
 ```bash
-cd C:\Users\abhin\.gemini\antigravity\scratch\smart-traffic-system\backend
-
-# (Optional) Create virtual environment:
-python -m venv venv
-venv\Scripts\activate
-
-pip install -r requirements.txt
-python app.py
+git clone https://github.com/athulkkoshy/smart-traffic-system.git
 ```
 
-Flask starts at: **http://127.0.0.1:5000**
-
-**Test it:**
-```
-http://127.0.0.1:5000
-```
-Expected:
-```json
-{"message": "Smart Crash & Traffic Management System backend is running", "status": "ok"}
-```
-
----
-
-### STEP 5 — Start the frontend
-
-The frontend server is already running on port 3000. If it stopped:
+### 2. Open the Project Folder
 
 ```bash
-cd C:\Users\abhin\.gemini\antigravity\scratch\smart-traffic-system
-python -m http.server 3000
+cd smart-traffic-system
 ```
 
-Open: **http://localhost:3000**
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the Frontend
+
+```bash
+npm run dev
+```
+
+Open the local URL shown in your terminal.
+
+**Important:** The current repository snapshot is missing `src/main.jsx` and the `src/` folder referenced by `index.html`. Restore the frontend source files before expecting this setup to run successfully.
+
+### 5. Backend Setup
+
+<!-- Add Flask installation, environment variables, database setup, and backend startup instructions after adding the backend files. -->
 
 ---
 
-## Test Procedure
+##  Project Structure
 
-| # | Action | Expected Result |
-|---|--------|----------------|
-| 1 | Open `http://127.0.0.1:5000` | JSON health message |
-| 2 | Open `http://127.0.0.1:5000/api/crash-reports` | `{"success":true,"count":0,"reports":[]}` |
-| 3 | Open `http://localhost:3000/#report-crash` | Report Crash form |
-| 4 | Fill and submit form | Success banner with `Report ID: CR-0001` |
-| 5 | MySQL: `SELECT * FROM crash_reports;` | Submitted row appears |
-| 6 | Open `http://localhost:3000/#admin-reports` | Report shown with status `Pending` |
-| 7 | Click **Verify** | Status changes to `Verified` |
-| 8 | Open `http://localhost:3000/#traffic` | Red 🚨 marker appears on the map |
-| 9 | Open `http://localhost:3000/#dashboard` | Stats pulled from MySQL |
-
----
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `GET`  | `/` | Health check |
-| `GET`  | `/api/health` | Health check (JSON) |
-| `POST` | `/api/crash-reports` | Submit crash report → status: Pending |
-| `GET`  | `/api/crash-reports` | All reports (newest first) |
-| `GET`  | `/api/crash-reports?status=Pending` | Filter by status |
-| `GET`  | `/api/crash-reports?status=Verified` | Verified only (used by map) |
-| `GET`  | `/api/crash-statistics` | Aggregated counts for dashboard |
-| `PUT`  | `/api/crash-reports/<id>/verify` | Mark report Verified |
-| `PUT`  | `/api/crash-reports/<id>/reject` | Mark report Rejected |
-
----
-
-## POST /api/crash-reports — Request body
-
-```json
-{
-    "reporter_name":  "Ramesh Kumar",
-    "location":       "Hosur Road",
-    "report_date":    "2026-10-02",
-    "report_time":    "15:30",
-    "crash_type":     "Vehicle Collision",
-    "severity":       "High",
-    "road_condition": "Wet",
-    "description":    "Two vehicles collided near the signal."
-}
-```
-
-**Success (201):**
-```json
-{
-    "success":   true,
-    "message":   "Crash report submitted successfully.",
-    "report_id": 1,
-    "status":    "Pending"
-}
-```
-
----
-
-## GET /api/crash-statistics — Response
-
-```json
-{
-    "success": true,
-    "statistics": {
-        "total":             8,
-        "high":              3,
-        "medium":            3,
-        "low":               2,
-        "pending":           2,
-        "verified":          8,
-        "rejected":          1,
-        "total_submissions": 11
-    }
-}
-```
-
-> `total` = verified reports only (used in official statistics).
-
----
-
-## Status Workflow
-
-```
-User submits → Pending
-       │
-  Admin reviews (#admin-reports)
-       │
-  ┌────┴────┐
-  Verified  Rejected
-      │
-  Appears on Traffic Map
-  Counted in Dashboard Statistics
-```
-
----
-
-## Database
-
-```sql
--- All reports:
-SELECT * FROM smart_traffic.crash_reports ORDER BY created_at DESC;
-
--- Count by status:
-SELECT status, COUNT(*) AS cnt FROM smart_traffic.crash_reports GROUP BY status;
-
--- Manually verify report #1:
-UPDATE smart_traffic.crash_reports SET status = 'Verified' WHERE report_id = 1;
-
--- Reset all to Pending (testing):
-UPDATE smart_traffic.crash_reports SET status = 'Pending';
-```
-
----
-
-## Project Structure
-
-```
+```text
 smart-traffic-system/
 │
-├── index.html          ← Vite HTML entrypoint for React SPA
-├── src/                ← React + Pure Tailwind CSS components
-│   ├── main.jsx        ← React entrypoint (imports Leaflet third-party CSS & index.css)
-│   ├── index.css       ← Tailwind entrypoint (@tailwind directives only, zero custom CSS)
-│   ├── App.jsx         ← Root application container & view manager
-│   ├── components/     ← 100% Tailwind utility-styled React views & panels
-│   └── services/       ← API & OSRM routing modules
-├── tailwind.config.js  ← Theme configuration (colors, shadows, keyframes)
-├── backend/            ← Flask REST API & telemetry endpoints
-├── database/           ← Schema & migrations
+├── index.html
+├── app.js
+├── package.json
+├── package-lock.json
+├── vite.config.js
+├── tailwind.config.js
+├── postcss.config.js
+├── manifest.json
+├── sw.js
+│
+├── src/                 # Add frontend source files
+│   ├── main.jsx
+│   ├── App.jsx
+│   ├── index.css
+│   ├── components/
+│   └── services/
+│
+├── backend/             # Add Flask backend
+│   ├── app.py
+│   └── requirements.txt
+│
+├── database/            # Add database files
+│   └── schema.sql
+│
+├── icons/
+│
 └── README.md
 ```
 
 ---
 
-## Files Changed
+##  How the System Works
 
-| File | Change |
-|------|--------|
-| `backend/app.py` | Created — 6 Flask endpoints |
-| `backend/database.py` | Created — MySQL helper |
-| `backend/requirements.txt` | Created |
-| `backend/.env` | Created — fill in DB_PASSWORD |
-| `backend/start_backend.bat` | Created — one-click launcher |
-| `database/schema.sql` | Created — DB + table |
-| `index.html` | Added Admin nav link + admin page + detail modal |
-| `style.css` | Appended admin + modal CSS |
-| `app.js` | Section 6 replaced (fetch instead of localStorage) + admin/map/dashboard module appended |
-| `.gitignore` | Created |
-| `README.md` | Created |
+1. The user opens the Smart Traffic application.
+2. The user explores traffic information through the interactive interface.
+3. The user can submit accident details through the reporting interface.
+4. Reported incidents are intended to be processed by the backend.
+5. Administrators can review and manage accident reports.
+6. Traffic information and statistics are intended to be displayed through maps and dashboards.
+
+---
+
+##  Future Enhancements
+
+- Real-time traffic data integration.
+- AI-based accident detection and prediction.
+- Improved traffic congestion analysis.
+- Emergency notification system.
+- Advanced accident hotspot identification.
+- Improved mobile experience.
+- More detailed traffic analytics.
+
+---
+
+##  Developer
+
+**Athul K Koshy**
+
+BCA Student | Artificial Intelligence & Machine Learning
+
+- GitHub: [@athulkkoshy](https://github.com/athulkkoshy)
+- Portfolio: [Visit My Portfolio](https://athulkkoshy1.netlify.app/)
+- LinkedIn: [Connect with Me](https://www.linkedin.com/in/athul-k-koshy-340bb8325/)
+
+---
+
+##  Support
+
+If you find this project interesting, consider giving the repository a  on GitHub!
+
+---
+
+*Developed as a project focused on smart traffic management and road safety.*
